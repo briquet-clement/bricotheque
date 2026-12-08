@@ -1,0 +1,364 @@
+/* =============================================================
+   La Bricothèque : la feuille de style unique du site
+   Couleurs de la banderole : vert sapin et orange
+   ============================================================= */
+
+:root {
+    --sapin: #1E4D3B;
+    --sapin-fonce: #163A2C;
+    --sapin-clair: #E7F0EB;
+    --orange: #E8772E;
+    --orange-clair: #F4A261;
+    --fond: #F4F5F1;
+    --texte: #1C2321;
+    --gris: #4C5651;
+    --bordure: #DDE1DA;
+    --rouge: #C4302B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+html { scroll-behavior: smooth; } /* le lien « haut de page » remonte en douceur */
+
+a { color: var(--sapin); }
+a:hover { color: var(--sapin-fonce); }
+
+h1, h2, h3 { line-height: 1.15; margin: 0 0 16px; }
+h1 { font-size: 40px; }
+h2 { font-size: 28px; }
+h3 { font-size: 20px; }
+
+.conteneur { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.contenu { padding-top: 32px; padding-bottom: 64px; min-height: 60vh; }
+.gris { color: var(--gris); }
+.petit { font-size: 14px; }
+
+/* ---------- En-tête et menu ---------- */
+.entete { background: var(--sapin); color: #fff; }
+.entete-ligne {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px;
+    position: relative;
+}
+.logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; font-size: 22px; }
+.logo:hover { color: #fff; }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.menu a { color: #fff; text-decoration: none; padding: 10px 12px; font-weight: 500; }
+.menu a.actif { color: var(--orange-clair); }
+.menu form { margin: 0; }
+.bonjour { padding: 0 12px; color: #D2E0D9; border-left: 1px solid #3F6B59; }
+.bonjour strong { color: #fff; }
+
+/* Une case à cocher cachée qui sert d'interrupteur (menu, filtres).
+   Elle reste utilisable au clavier : on ne la retire pas avec display: none. */
+.case-cachee { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* Le bouton « hamburger » : caché sur ordinateur */
+.menu-bouton { display: none; }
+.menu-bouton .trait { display: block; width: 24px; height: 3px; border-radius: 2px; background: #fff; transition: transform .2s, opacity .2s; }
+
+/* ---------- Pied de page ---------- */
+.pied { border-top: 1px solid var(--bordure); padding: 24px 0; font-size: 14px; color: var(--gris); }
+.pied-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* ---------- Bouton « haut de page », toujours dans le coin ---------- */
+.haut-de-page {
+    position: fixed; right: 20px; bottom: 20px; z-index: 10;
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--orange); color: var(--texte); text-decoration: none;
+    font-size: 22px; font-weight: 700; box-shadow: 0 4px 14px rgba(28, 35, 33, .25);
+}
+.haut-de-page:hover { background: #D4651D; color: var(--texte); }
+.haut-de-page:focus-visible { outline: 3px solid var(--sapin); outline-offset: 3px; }
+
+/* ---------- Boutons ---------- */
+.bouton {
+    display: inline-block; font: inherit; font-weight: 600; font-size: 15px;
+    padding: 12px 18px; border-radius: 8px; border: 0; cursor: pointer;
+    text-decoration: none; text-align: center;
+    background: var(--sapin); color: #fff;
+}
+.bouton:hover { background: var(--sapin-fonce); color: #fff; }
+.menu a.bouton-orange, .bouton-orange { background: var(--orange); color: var(--texte); }
+.menu a.bouton-orange:hover, .bouton-orange:hover { background: #D4651D; color: var(--texte); }
+.bouton-contour { background: transparent; border: 1.5px solid #7FA393; color: #fff; padding: 8px 14px; }
+.bouton-contour:hover { background: var(--sapin-fonce); }
+.bouton-retour { background: #fff; color: var(--texte); border: 1.5px solid var(--sapin); padding: 8px 14px; font-size: 14px; }
+.bouton-retour:hover { background: var(--sapin-clair); color: var(--texte); }
+.bouton-danger, .bouton-refuser { background: #fff; color: #A3241F; border: 1.5px solid var(--rouge); padding: 8px 14px; font-size: 14px; }
+.bouton-danger:hover, .bouton-refuser:hover { background: #FCE4E2; color: #A3241F; }
+.bouton-petit, .bouton-valider { padding: 8px 14px; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions form { margin: 0; }
+
+/* ---------- Messages ---------- */
+.message { padding: 14px 16px; border-radius: 10px; margin: 0 0 24px; font-weight: 500; }
+.message-ok { background: #DFF1E6; color: #155A35; }
+.message-erreur { background: #FCE4E2; color: #8C1D18; }
+.message-info { background: var(--sapin-clair); color: var(--sapin-fonce); font-weight: 400; }
+
+/* ---------- Badges (statuts, états, disponibilité) ---------- */
+.badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.badge-dispo, .badge-en_cours, .badge-bon { background: #DFF1E6; color: #155A35; }
+.badge-pris, .badge-use { background: #FBE7D3; color: #8A3D00; }
+.badge-en_attente, .badge-neuf { background: #DCE8F8; color: #1A4A85; }
+.badge-retard { background: var(--rouge); color: #fff; }
+.badge-rendu { background: #E6EAE3; color: #3B4541; }
+.badge-annule { background: #fff; color: #5A6560; border: 1px dashed #A5ADA7; }
+.badge-categorie { background: #E6EAE3; color: var(--texte); }
+.badge-nouveau { background: var(--orange); color: var(--texte); }
+.badge-admin { background: var(--sapin); color: #fff; }
+/* ---------- Accueil ---------- */
+.hero { background: var(--sapin); color: #fff; padding: 56px 0 64px; margin-bottom: 48px; }
+/* Collée sous le menu : on annule le haut de .contenu */
+.contenu > .hero:first-child { margin-top: -32px; }
+.hero h1 { font-size: 52px; max-width: 640px; }
+.hero p { font-size: 19px; color: #D2E0D9; max-width: 560px; }
+.sur-titre { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange-clair); }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+.chiffre { background: #2A6450; border-radius: 12px; padding: 18px; }
+.chiffre strong { display: block; font-size: 34px; color: var(--orange-clair); }
+.section { margin-bottom: 56px; }
+.cartes-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.encadre { background: #fff; border: 1px solid var(--bordure); border-radius: 12px; padding: 22px; }
+.infos { background: var(--sapin-fonce); color: #fff; border-radius: 16px; padding: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.infos p { margin: 4px 0; color: #D2E0D9; }
+
+/* ---------- Catalogue ---------- */
+.barre-catalogue { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+/* La barre de recherche, en haut du catalogue */
+.barre-recherche { display: flex; gap: 8px; margin: 24px 0 28px; }
+.barre-recherche input { flex: 1; min-width: 0; }
+.bouton-recherche { display: flex; align-items: center; gap: 8px; }
+.bouton-recherche .loupe { display: none; }
+.bouton-categories { display: none; }
+
+/* Les catégories à gauche, séparées des outils par un trait */
+.catalogue-corps { display: flex; gap: 32px; align-items: flex-start; }
+.filtres-cote { flex: 0 0 220px; padding-right: 28px; border-right: 1px solid var(--bordure); align-self: stretch; }
+.filtres-titre { font-size: 18px; font-weight: 700; padding: 0; margin-bottom: 12px; }
+.case { display: flex; align-items: center; gap: 12px; padding: 7px 0; cursor: pointer; }
+.case input { width: 20px; height: 20px; margin: 0; accent-color: var(--sapin); cursor: pointer; }
+.case span:first-of-type { flex: 1; }
+.filtres-cote .actions { margin-top: 12px; }
+.catalogue-resultats { flex: 1; min-width: 0; }
+.catalogue-resultats .grille { grid-template-columns: repeat(3, 1fr); }
+
+.grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.carte { background: #fff; border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--texte); display: flex; flex-direction: column; }
+.carte:hover { border-color: var(--sapin); color: var(--texte); }
+.carte-texte { padding: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.carte-texte strong { font-size: 17px; }
+.photo { width: 100%; height: 170px; object-fit: cover; display: block; background: #E6EAE3; }
+.photo-vide { display: flex; align-items: center; justify-content: center; color: #5A6560; font-size: 14px; }
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 32px; }
+.pagination a, .pagination span { min-width: 44px; padding: 10px 14px; text-align: center; border-radius: 8px; border: 1px solid var(--bordure); background: #fff; text-decoration: none; color: var(--texte); }
+.pagination span.actif { background: var(--sapin); color: #fff; border-color: var(--sapin); }
+
+/* ---------- Fiche outil ---------- */
+.fiche { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.fiche .photo { height: 360px; border-radius: 16px; }
+.exemplaire { font-weight: 400; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--bordure); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+.exemplaire input { width: 18px; height: 18px; accent-color: var(--sapin); }
+.exemplaire span.num { font-weight: 700; }
+.exemplaire .detail { flex: 1; font-size: 14px; color: var(--gris); }
+
+/* ---------- Formulaires ---------- */
+.formulaire { background: #fff; border: 1px solid var(--bordure); border-radius: 16px; padding: 28px; }
+.formulaire-etroit { max-width: 560px; }
+.champ { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.champ label, .champ legend { font-weight: 600; font-size: 14px; }
+.champ input[type=text], .champ input[type=email], .champ input[type=password],
+.champ input[type=search], .champ input[type=file], .champ select, .champ textarea,
+.barre-recherche input {
+    font: inherit; font-size: 15px; padding: 11px 12px;
+    border: 1.5px solid #C3C9C1; border-radius: 8px; background: #fff; color: var(--texte);
+}
+.champ textarea { min-height: 110px; resize: vertical; }
+.champ.erreur input, .champ.erreur select, .champ.erreur textarea { border: 2px solid var(--rouge); }
+.texte-erreur { color: #A3241F; font-size: 14px; font-weight: 500; margin: 0; }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.deux-colonnes > * { min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+.radios { display: flex; gap: 18px; padding-top: 6px; }
+
+/* ---------- Tableaux ---------- */
+.tableau-boite { background: #fff; border: 1px solid var(--bordure); border-radius: 14px; overflow-x: auto; margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 720px; }
+th { text-align: left; background: #EEF0EB; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--gris); padding: 12px 14px; }
+td { padding: 12px 14px; border-top: 1px solid #E4E7E1; vertical-align: middle; }
+tr.ligne-retard td { background: #FDF1F0; }
+td .petit { display: block; }
+
+/* ---------- Administration ---------- */
+.admin { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.admin-menu { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+.admin-menu .sur-titre { color: var(--gris); padding: 0 14px 8px; }
+.admin-menu a { padding: 12px 14px; border-radius: 8px; text-decoration: none; color: var(--texte); font-weight: 500; }
+.admin-menu a.actif { background: var(--sapin); color: #fff; font-weight: 600; }
+.admin-contenu { flex: 999 1 560px; min-width: 0; }
+.compteurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+.compteur { background: #fff; border: 1px solid var(--bordure); border-radius: 12px; padding: 16px 20px; }
+.compteur strong { display: block; font-size: 32px; }
+.compteur-retard { background: var(--rouge); color: #fff; border-color: var(--rouge); }
+
+/* ---------- Téléphone et tablette (O6) ---------- */
+
+/* Le menu devient un « hamburger » */
+@media (max-width: 1200px) {
+    .menu-bouton {
+        display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        width: 46px; height: 46px; padding: 0 11px; border-radius: 8px; cursor: pointer;
+        border: 1.5px solid #7FA393;
+    }
+    .case-cachee:focus-visible + .menu-bouton { outline: 3px solid var(--orange-clair); outline-offset: 2px; }
+
+    /* Le menu est caché, sous le logo, sur toute la largeur */
+    .menu {
+        display: none; flex-basis: 100%;
+        flex-direction: column; align-items: stretch; gap: 0;
+        border-top: 1px solid #3F6B59; padding-top: 8px;
+    }
+    .menu a { padding: 14px 4px; border-bottom: 1px solid #2E5E4B; }
+    .menu a.bouton-orange { margin-top: 12px; border-bottom: 0; }
+    .bonjour { border-left: 0; padding: 14px 4px; }
+    .menu form { padding: 8px 0 4px; }
+    .menu form .bouton { width: 100%; }
+
+    /* Case cochée : le menu s'ouvre et les 3 traits deviennent une croix */
+    #menu-ouvert:checked ~ .menu { display: flex; }
+    #menu-ouvert:checked + .menu-bouton .trait:nth-child(2) { transform: translateY(8px) rotate(45deg); }
+    #menu-ouvert:checked + .menu-bouton .trait:nth-child(3) { opacity: 0; }
+    #menu-ouvert:checked + .menu-bouton .trait:nth-child(4) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+@media (max-width: 900px) {
+    .grille, .catalogue-resultats .grille { grid-template-columns: repeat(2, 1fr); }
+
+    /* Catalogue : les catégories passent dans un menu déroulant,
+       à côté de la recherche */
+    .barre-recherche { margin: 16px 0 12px; }
+    .bouton-categories {
+        display: flex; align-items: center; gap: 6px; white-space: nowrap;
+        padding: 10px 14px; border: 1.5px solid #C3C9C1; border-radius: 8px;
+        background: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
+    }
+    .case-cachee:focus-visible + .barre-recherche .bouton-categories { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .bouton-recherche { padding: 10px 12px; }
+    .bouton-recherche .loupe { display: block; }
+    .bouton-recherche .texte-recherche { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+    .catalogue-corps { display: block; }
+    .filtres-cote {
+        display: none; padding: 16px 18px; margin-bottom: 20px;
+        background: #fff; border: 1px solid var(--bordure); border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(28, 35, 33, .12);
+    }
+    .filtres-titre { display: none; }
+    #filtres-ouverts:checked ~ .catalogue-corps .filtres-cote { display: block; }
+    #filtres-ouverts:checked ~ .barre-recherche .fleche { transform: rotate(180deg); }
+    .fleche { display: inline-block; transition: transform .2s; }
+
+    .fiche, .cartes-3, .infos, .deux-colonnes { grid-template-columns: 1fr; }
+    .chiffres { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 38px; }
+}
+@media (max-width: 520px) {
+    .grille, .catalogue-resultats .grille, .compteurs { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+}
+
+/* Un texte lu par les lecteurs d'écran, mais invisible à l'écran */
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Page Compte (admin/compte.php) : réglages en lignes ---------- */
+.reglages { background: #fff; border: 1px solid var(--bordure); border-radius: 16px; margin-bottom: 20px; }
+.ligne-reglage { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 24px 28px; }
+.ligne-reglage + .ligne-reglage { border-top: 1px solid var(--bordure); }
+.ligne-reglage h2 { font-size: 20px; margin: 0 0 4px; }
+.ligne-reglage p { margin: 0; color: var(--gris); }
+.ligne-reglage .champ { margin: 0; flex: none; }
+.ligne-reglage input[type=text] { width: 240px; }
+.ligne-reglage .message { margin: 0; flex: none; max-width: 360px; }
+.zone-danger { background: #FFF8F7; border: 1.5px solid #E9B7B3; }
+.zone-danger h2 { color: #A3241F; }
+.zone-danger .case input { accent-color: var(--rouge); }
+.bouton-rouge { background: var(--rouge); color: #fff; padding: 10px 16px; font-size: 14px; }
+.bouton-rouge:hover { background: #A3241F; color: #fff; }
+
+/* Sur téléphone : l'action passe sous l'explication */
+@media (max-width: 700px) {
+    .ligne-reglage { flex-direction: column; align-items: stretch; gap: 14px; }
+    .ligne-reglage input[type=text] { width: 100%; }
+}
+/* ---------- Mon profil (profil.php) : en-tête + deux colonnes ---------- */
+.profil-entete { background: #fff; border: 1px solid var(--bordure); border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.profil-entete .sur-titre { color: var(--gris); }
+.profil-entete h1 { font-size: 32px; margin: 4px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.profil-entete p { margin: 0; }
+.badge-membre { background: #EEF0EC; color: var(--gris); }
+.profil-compteurs { display: flex; flex-wrap: wrap; gap: 10px; }
+.profil-compteur { border: 1px solid var(--bordure); border-radius: 10px; padding: 10px 16px; min-width: 120px;
+    color: var(--gris); font-size: 13px; text-decoration: none; }
+.profil-compteur strong { display: block; font-size: 22px; color: var(--texte); }
+a.profil-compteur:hover { border-color: var(--sapin); }
+.profil-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.profil-colonnes > * { min-width: 0; }
+.profil-colonnes section + section { border-left: 1px solid var(--bordure); padding-left: 40px; }
+.profil-colonnes h2 { font-size: 20px; }
+.profil-pied { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    border-top: 1px solid var(--bordure); padding-top: 18px; margin-top: 8px; }
+
+/* Sur téléphone : les deux sections l'une sous l'autre */
+@media (max-width: 700px) {
+    .profil-colonnes { grid-template-columns: 1fr; gap: 8px; }
+    .profil-colonnes section + section { border-left: 0; padding-left: 0; border-top: 1px solid var(--bordure); padding-top: 20px; }
+    .profil-compteurs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .profil-compteur { min-width: 0; padding: 10px 12px; }
+}
+/* ---------- Accueil : « Qui sommes-nous » et « Comment ça marche » ---------- */
+.citation { font-size: 28px; line-height: 1.3; font-weight: 700; color: var(--sapin); max-width: 760px; margin: 0 0 12px; text-wrap: balance;}
+.intro { font-size: 17px; max-width: 680px; }
+.valeurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 28px; }
+.valeurs h3 { font-size: 20px; margin: 12px 0 6px; }
+.valeurs p { margin: 0; }
+.pastille { width: 52px; height: 52px; border-radius: 50%; background: var(--sapin-clair); color: var(--sapin);
+    display: flex; align-items: center; justify-content: center; }
+
+/* La bande vert clair, sur toute la largeur de l'écran */
+.bande-etapes { background: var(--sapin-clair); padding: 56px 0; margin-bottom: 56px; }
+.etapes { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.etapes li { position: relative; padding-right: 32px; }
+/* Le trait orange qui relie une étape à la suivante (pas après la dernière) */
+.etapes li:not(:last-child)::before { content: ""; position: absolute; top: 25px; left: 64px; right: 0; height: 3px; background: var(--orange-clair); }
+.numero { width: 52px; height: 52px; border-radius: 50%; background: var(--orange); color: var(--texte);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+.numero-fait { background: var(--sapin); color: #fff; }
+.etapes h3 { font-size: 20px; margin: 12px 0 6px; }
+.etapes p { margin: 0; color: #333C38; }
+
+/* Sur téléphone : une seule colonne, sans les traits */
+@media (max-width: 900px) {
+    .valeurs, .etapes { grid-template-columns: 1fr; gap: 24px; }
+    .etapes li:not(:last-child)::before { display: none; }
+    .citation { font-size: 22px; }
+}
+/* ---------- Lot 2 : champs date et heure (cotisations, état des lieux, ateliers) ---------- */
+.champ input[type=date], .champ input[type=time] {
+    font: inherit; font-size: 15px; padding: 10px 12px;
+    border: 1.5px solid #C3C9C1; border-radius: 8px; background: #fff; color: var(--texte);
+}
+/* Le champ « renommer » dans la liste des catégories */
+.champ-ligne { margin: 0; flex-direction: row; align-items: center; }
+.champ-ligne input[type=text] { width: 220px; padding: 8px 10px; }

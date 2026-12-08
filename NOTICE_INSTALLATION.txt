@@ -1,0 +1,93 @@
+LA BRICOTHÈQUE – NOTICE D'INSTALLATION
+=======================================
+
+Site de prêt d'outils de l'association La Bricothèque (Rouen).
+Technologies : HTML, CSS, PHP, MySQL (sans JavaScript ni framework).
+
+
+1. PRÉREQUIS
+------------
+- XAMPP (Apache + MySQL/MariaDB, PHP 8 ou plus récent).
+
+
+2. INSTALLATION
+---------------
+1. Copier le dossier "bricotheque" dans C:\xampp\htdocs\
+2. Démarrer Apache et MySQL depuis le panneau de contrôle XAMPP.
+3. Ouvrir phpMyAdmin : http://localhost/phpmyadmin
+4. Onglet "Importer" : importer bricotheque_export.sql
+   (crée la base, les tables et toutes les données de test, comptes compris).
+   Autre possibilité : bricotheque.sql (structure) puis bricotheque_donnees.sql
+   (données de test, sans le compte clement).
+5. Ouvrir le site : http://localhost/bricotheque/
+
+La connexion à la base se règle dans inc/init.php
+(par défaut : hôte localhost, utilisateur root, sans mot de passe).
+
+Base déjà installée avant le lot 2 : importer seulement lot2_mise_a_jour.sql,
+qui ajoute les tables cotisations, ateliers et inscriptions_ateliers, et les
+colonnes de l'état des lieux au retour.
+
+
+3. COMPTES DE TEST
+------------------
+Bénévole (et administrateur)
+  E-mail       : claire.lemaire@bricotheque.fr
+  Mot de passe : Benevole2026
+
+Bénévole (Clément)
+  E-mail       : clement@exemple.fr
+  Mot de passe : Benevole2026
+
+Bénévole
+  E-mail       : paul.martin@exemple.fr
+  Mot de passe : Benevole2026
+
+Membre (cotisation 2026 payée)
+  E-mail       : marco76@exemple.fr
+  Mot de passe : Membre2026
+
+Membre (cotisation 2026 NON payée : ne peut pas réserver, utile pour tester L1)
+  E-mail       : thomas.bernard@exemple.fr
+  Mot de passe : Membre2026
+
+Les autres membres de test (lucie.roussel@exemple.fr) ont aussi le mot de passe Membre2026.
+
+Les données de test contiennent 8 catégories, 17 outils, 21 exemplaires, 6 membres
+dont 3 bénévoles, et des emprunts dans tous les statuts (en attente, en cours, rendu,
+annulé), dont des emprunts en retard, et 4 ateliers (dont un complet et un passé)
+avec leurs inscrits.
+
+
+4. FONCTIONNALITÉS RÉALISÉES
+----------------------------
+Socle : F1 à F12, règles de gestion RG1 à RG10.
+
+Options :
+- O1 Recherche d'un outil par son nom
+- O2 Pagination du catalogue (8 outils par page)
+- O3 Profil (modification du pseudo, de l'e-mail, du mot de passe)
+- O4 Avis (note sur 5 et commentaire après le retour)
+- O5 Gestion des membres (liste et nombre d'emprunts)
+- O6 Responsive (utilisable sur téléphone)
+
+Lot 2 :
+- L1 Les adhésions : enregistrement des cotisations par les bénévoles
+  (Administration > Cotisations), réservation bloquée sans cotisation de l'année,
+  état de la cotisation visible dans "Mes emprunts".
+- L3 L'état au retour : page d'état des lieux (date de retour, constat identique /
+  abîmé / incomplet, nouvel état neuf / bon / usé mis à jour dans le catalogue,
+  commentaire).
+- L4 Les ateliers du samedi : création et modification par les bénévoles
+  (Administration > Ateliers, avec la liste des inscrits), inscription et
+  désinscription des membres dans la limite des places (page Ateliers).
+- L5 Les catégories : ajout, renommage et suppression (refusée si la catégorie
+  contient encore des outils).
+
+En plus : blocage du compte 15 minutes après 3 mots de passe faux,
+gestion de plusieurs exemplaires par outil (numéros d'inventaire).
+
+
+5. MISE EN LIGNE
+----------------
+Site non mis en ligne (option O7 non réalisée).
